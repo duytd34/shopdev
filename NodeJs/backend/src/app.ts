@@ -11,6 +11,8 @@ import User from "./models/User";
 import routerBrand from "./routes/brandRoutes";
 import { applyAssociations } from "./models/associations";
 import routerProductSize from "./routes/productSizeRoutes";
+import routerCartItem from "./routes/cartItemRoutes";
+import routerCart from "./routes/cartRoutes";
 
 dotenv.config();
 
@@ -38,6 +40,9 @@ app.use("/api/category", routerCategory);
 app.use("/api/product", routerProduct);
 app.use("/api/brand", routerBrand);
 app.use("/api/product-size", routerProductSize);
+app.use("/api/cart", routerCart);
+app.use("/api/cart-items", routerCartItem);
+
 
 // Health check
 app.get("/health", (req, res) => {
@@ -78,7 +83,8 @@ const startServer = async () => {
     applyAssociations();
 
     // Sync models (creates tables if they don't exist)
-    await sequelize.sync({ alter: process.env.NODE_ENV === "development" });
+    await sequelize.sync();
+    // await sequelize.sync({ alter: process.env.NODE_ENV === "development" }); // nếu lỗi kết nối thì sử dụng
     console.log("✅ Database synchronized.");
 
     // Start server
